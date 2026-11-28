@@ -66,3 +66,10 @@ def test_crear_tarea_sin_espacios_responde_201(cliente):
     datos = respuesta.json()
     assert datos["descripcion"] == "comprar pan"
     assert datos["hecha"] == 0
+
+
+
+
+
+2 LINEA MODIFICAR
+    respuesta = cliente.put(f"/tareas/{id_tarea}/hecha")
