@@ -71,5 +71,4 @@ def test_crear_tarea_sin_espacios_responde_201(cliente):
 
 
 
-2 LINEA MODIFICAR
-    respuesta = cliente.put(f"/tareas/{id_tarea}/hecha")
+
