@@ -61,14 +61,44 @@ def test_crear_tarea_solo_espacios_es_rechazada(cliente):
 
 def test_crear_tarea_sin_espacios_responde_201(cliente):
     respuesta = cliente.post("/tareas", json={"descripcion": "        comprar pan       "})
-
+        
     assert respuesta.status_code == 201
     datos = respuesta.json()
     assert datos["descripcion"] == "comprar pan"
     assert datos["hecha"] == 0
 
+def test_marcar_tarea_como_hecha(cliente):
+    creada = cliente.post("/tareas", json={"descripcion": "comprar pan"})
+    id_tarea = creada.json()["id"]
+
+    respuesta = cliente.put(f"/tareas/{id_tarea}/hecha")
+
+    assert respuesta.status_code == 200
+
+    tareas = cliente.get("/tareas").json()
+    assert tareas[0]["hecha"] == 1
 
 
+def test_marcar_tarea_inexistente_responde_404(cliente):
+    respuesta = cliente.put("/tareas/999/hecha")
+
+    assert respuesta.status_code == 404
 
 
+def test_borrar_tarea(cliente):
+    creada = cliente.post("/tareas", json={"descripcion": "comprar pan"})
+    id_tarea = creada.json()["id"]
+    
+    respuesta = cliente.delete(f"/tareas/{id_tarea}")
 
+    assert respuesta.status_code == 200
+    tareas = cliente.get("/tareas").json()
+    assert tareas == []
+
+def test_borrar_tarea_inexistente(cliente):
+    respuesta = cliente.delete("/tareas/999/")
+    
+    assert respuesta.status_code == 404
+
+    
+    
